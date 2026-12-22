@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Complaint Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <div class="top-heading">
+        <p>College Complaint Management System</p>
+        <small>Submit, Manage and Track Your Complaints</small>
+    </div>
+
+    <nav id="nav">
+        <button data-page="studentLogin">Student</button>
+        <button data-page="tracking">Track Complaint</button>
+        <button data-page="adminLogin">Admin</button>
+    </nav>
+
+    <div id="whoami"></div>
+
+    <main>
+
+        <!-- STUDENT LOGIN -->
+        <section class="page active" id="studentLogin">
+
+            <div class="tabs">
+                <button class="active" data-page="studentLogin">Student Login</button>
+                <button data-page="studentRegister">Student Register</button>
+            </div>
+
+            <h2>Student Login</h2>
+
+            <form id="studentLoginForm">
+                <label>Email or USN</label>
+                <input type="text" id="slIdentifier"
+                    placeholder="Enter your email or USN" required>
+
+                <label>Password</label>
+                <input type="password" id="slPassword"
+                    placeholder="Enter password" required>
+
+                <button type="submit">Login</button>
+                <p id="studentLoginMsg" class="form-msg"></p>
+            </form>
+        </section>
+
+        <!-- STUDENT REGISTER -->
+        <section class="page" id="studentRegister">
+
+            <div class="tabs">
+                <button data-page="studentLogin">Student Login</button>
+                <button class="active" data-page="studentRegister">Student Register</button>
+            </div>
+
+            <h2>Student Registration</h2>
+
+            <form id="studentRegisterForm">
+
+                <label>Student Name</label>
+                <input type="text" id="srName" placeholder="Enter full name" required>
+
+                <label>Mobile Number</label>
+                <input type="tel" id="srPhone" pattern="[0-9]{10}"
+                    maxlength="10" placeholder="10 digit mobile number" required>
+
+                <label>Email ID</label>
+                <input type="email" id="srEmail" placeholder="Enter email" required>
+
+                <label>USN</label>
+                <input type="text" id="srUsn" placeholder="Enter USN" required>
+
+                <label>Branch</label>
+                <select id="srBranch" required>
+                    <option value="">Select Branch</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ISE">ISE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="ME">Mechanical</option>
+                    <option value="CV">Civil</option>
+                </select>
+
+                <label>Semester</label>
+                <select id="srSemester" required>
+                    <option value="">Select Semester</option>
+                    <option value="1">1st Semester</option>
+                    <option value="2">2nd Semester</option>
+                    <option value="3">3rd Semester</option>
+                    <option value="4">4th Semester</option>
+                    <option value="5">5th Semester</option>
+                    <option value="6">6th Semester</option>
+                    <option value="7">7th Semester</option>
+                    <option value="8">8th Semester</option>
+                </select>
+
+                <label>Study Year</label>
+                <input type="text" id="srYear" readonly placeholder="Automatically selected">
+
+                <label>Section</label>
+                <select id="srSection" required>
+                    <option value="">Select Section</option>
+                    <option value="A">Section A</option>
+                    <option value="B">Section B</option>
+                    <option value="C">Section C</option>
+                    <option value="D">Section D</option>
+                </select>
+
+                <label>Password</label>
+                <input type="password" id="srPassword"
+                    minlength="6" placeholder="Create password" required>
+
+                <label>Confirm Password</label>
+                <input type="password" id="srConfirm"
+                    minlength="6" placeholder="Confirm password" required>
+
+                <button type="submit">Register</button>
+                <p id="studentRegisterMsg" class="form-msg"></p>
+
+            </form>
+        </section>
+
+        <!-- ADMIN LOGIN -->
+        <section class="page" id="adminLogin">
+
+            <div class="tabs admin">
+                <button class="active" data-page="adminLogin">Admin Login</button>
+                <button data-page="adminRegister">Admin Register</button>
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <form id="adminLoginForm">
+
+                <label>Admin Email</label>
+                <input type="email" id="alEmail"
+                    placeholder="Enter admin email" required>
+
+                <label>Password</label>
+                <input type="password" id="alPassword"
+                    placeholder="Enter password" required>
+
+                <button type="submit">Admin Login</button>
+
+                <p id="adminLoginMsg" class="form-msg"></p>
+
+            </form>
+        </section>
+
+        <!-- ADMIN REGISTER -->
+        <section class="page" id="adminRegister">
+
+            <div class="tabs admin">
+                <button data-page="adminLogin">Admin Login</button>
+                <button class="active" data-page="adminRegister">Admin Register</button>
+            </div>
+
+            <h2>Admin Registration</h2>
+
+            <form id="adminRegisterForm">
+
+                <label>Admin Name</label>
+                <input type="text" id="arName"
+                    placeholder="Enter admin name" required>
+
+                <label>Mobile Number</label>
+                <input type="tel" id="arPhone"
+                    pattern="[0-9]{10}" maxlength="10"
+                    placeholder="10 digit mobile number" required>
+
+                <label>Email ID</label>
+                <input type="email" id="arEmail"
+                    placeholder="Enter email" required>
+
+                <label>Branch</label>
+                <select id="arBranch" required>
+                    <option value="">Select Branch</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ISE">ISE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="ME">Mechanical</option>
+                    <option value="CV">Civil</option>
+                </select>
+
+                <label>Semester</label>
+                <select id="arSemester" required>
+                    <option value="">Select Semester</option>
+                    <option value="1">1st Semester</option>
+                    <option value="2">2nd Semester</option>
+                    <option value="3">3rd Semester</option>
+                    <option value="4">4th Semester</option>
+                    <option value="5">5th Semester</option>
+                    <option value="6">6th Semester</option>
+                    <option value="7">7th Semester</option>
+                    <option value="8">8th Semester</option>
+                </select>
+
+                <label>Section</label>
+                <select id="arSection" required>
+                    <option value="">Select Section</option>
+                    <option value="A">Section A</option>
+                    <option value="B">Section B</option>
+                    <option value="C">Section C</option>
+                    <option value="D">Section D</option>
+                </select>
+
+                <label>Admin Secret Registration Code</label>
+                <input type="password" id="arSecret"
+                    placeholder="Enter secret registration code" required>
+
+                <label>Password</label>
+                <input type="password" id="arPassword"
+                    minlength="6" placeholder="Create password" required>
+
+                <label>Confirm Password</label>
+                <input type="password" id="arConfirm"
+                    minlength="6" placeholder="Confirm password" required>
+
+                <button type="submit">Register Admin</button>
+
+                <p id="adminRegisterMsg" class="form-msg"></p>
+
+            </form>
+        </section>
+
+        <!-- TRACK COMPLAINT -->
+        <section class="page" id="tracking">
+
+            <h2>Track Your Complaint</h2>
+
+            <form id="trackingForm">
+
+                <label>Complaint ID</label>
+                <input type="text" id="trackId"
+                    placeholder="Enter your Complaint ID" required>
+
+                <button type="submit">Track Complaint</button>
+
+            </form>
+
+            <div id="trackingResult"></div>
+        </section>
+
+        <!-- STUDENT DASHBOARD -->
+        <section class="page" id="student">
+
+            <h2>Submit Your Complaint</h2>
+
+            <form id="complaintForm">
+
+                <label>Complaint Category</label>
+
+                <select id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Classroom">Classroom Problem</option>
+                    <option value="Laboratory">Laboratory Problem</option>
+                    <option value="Library">Library Problem</option>
+                    <option value="Drinking Water">Drinking Water</option>
+                    <option value="Cleanliness">Cleanliness</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Complaint Description</label>
+
+                <textarea id="description"
+                    placeholder="Explain your complaint clearly..."
+                    required maxlength="1000"></textarea>
+<label>Photo Proof (optional)</label>
+<input type="file" id="studentPhoto" accept="image/*">
+               
+ <button type="submit">Submit Complaint</button>
+
+            </form>
+
+            <div id="successMessage"></div>
+
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section class="page" id="adminDashboard">
+
+            <h2>Admin Dashboard</h2>
+
+            <p id="adminInfo"></p>
+
+            <label>Search Complaints by Student USN</label>
+
+            <input type="text" id="searchUSN"
+                placeholder="Enter student USN">
+
+            <div id="complaintList"></div>
+
+            <button type="button" id="logoutBtn" class="logout">
+                Logout
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>College Complaint Management System</p>
+        <p>Student Support | Complaint Management | Transparency</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
