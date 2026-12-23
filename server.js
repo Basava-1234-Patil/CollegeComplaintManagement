@@ -7,12 +7,15 @@ const path = require("path");
 const fs = require("fs");
 
 // CHANGE THESE TWO
-const MYSQL_PASSWORD = "abc123";
-const ADMIN_SECRET = "LAEC";
+const ADMIN_SECRET = process.env.ADMIN_SECRET;
 
 const db = mysql.createPool({
-  host: "localhost", user: "root",
-  password: MYSQL_PASSWORD, database: "college_complaint_db"
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  ssl: { minVersion: "TLSv1.2" }
 });
 
 const uploadDir = path.join(__dirname, "uploads");
@@ -153,6 +156,5 @@ app.use((err, req, res, next) => {
   console.error("SERVER ERROR:", err.code, err.message);
   if (err.code === "ER_DUP_ENTRY") return fail(res, 409, "Already registered.");
   fail(res, 500, "Server error: " + err.message);
-});
-
-app.listen(3000, () => console.log("Server running on http://localhost:3000"));
+}
+        app.listen(process.env.PORT || 3000, () => console.log("Server running"));
