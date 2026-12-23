@@ -6,7 +6,6 @@ const crypto = require("crypto");
 const path = require("path");
 const fs = require("fs");
 
-// CHANGE THESE TWO
 const ADMIN_SECRET = process.env.ADMIN_SECRET;
 
 const db = mysql.createPool({
@@ -82,7 +81,7 @@ app.post("/api/student/login", async (req, res) => {
 
 app.post("/api/admin/register", async (req, res) => {
   const b = req.body || {};
-  if (b.secretCode !== ADMIN_SECRET) return fail(res, 403, "Wrong secret code.");
+  if (!ADMIN_SECRET || b.secretCode !== ADMIN_SECRET) return fail(res, 403, "Wrong secret code.");
   if (!b.name || !b.phone || !b.email || !b.semester || !b.section || !b.branch || !b.password)
     return fail(res, 400, "Please fill all fields.");
   await db.execute(
@@ -156,5 +155,6 @@ app.use((err, req, res, next) => {
   console.error("SERVER ERROR:", err.code, err.message);
   if (err.code === "ER_DUP_ENTRY") return fail(res, 409, "Already registered.");
   fail(res, 500, "Server error: " + err.message);
-}
-        app.listen(process.env.PORT || 3000, () => console.log("Server running"));
+});
+
+app.listen(process.env.PORT || 3000, () => console.log("Server running"));
